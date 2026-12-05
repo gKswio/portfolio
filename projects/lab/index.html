@@ -155,7 +155,7 @@
       <thead><tr><th>Layer</th><th>What's deployed</th></tr></thead>
       <tbody>
         <tr><td>Virtualization</td><td>Hyper-V on a single Windows 11 Pro host</td></tr>
-        <tr><td>Network</td><td>pfSense firewall/gateway with two segmented zones: <code>LABNET</code> (identity, servers, endpoints, SIEM) and <code>APPNET</code> (containerized applications). Egress is default-deny with per-host allowlists; no inbound exposure.</td></tr>
+        <tr><td>Network</td><td>pfSense firewall/gateway with two segmented zones: <code>LABNET</code> (identity, servers, endpoints, SIEM) and <code>APPNET</code> (containerized applications).</td></tr>
         <tr><td>Identity (on-prem)</td><td>Active Directory domain <code>poclab.local</code> with tiered administration (Tier 0/1/2 OUs, groups and logon-restriction GPOs), AD-integrated DNS, centralized DHCP (including DHCP relay for the app zone) and an Enterprise CA (AD CS)</td></tr>
         <tr><td>Identity (cloud)</td><td>Microsoft Entra ID tenant synchronized from AD via Entra Connect on a dedicated Tier 0 member server; Conditional Access policies and a break-glass account</td></tr>
         <tr><td>Endpoint &amp; devices</td><td>Windows 11 endpoint managed by Intune and onboarded to Microsoft Defender for Endpoint</td></tr>
@@ -191,7 +191,7 @@
 </div>
 
 <footer>
-  <div class="footer-line">ioannis rafail karantakis · cybersecurity engineer</div>
+  <div class="footer-line"></div>
 </footer>
 
 </body>
