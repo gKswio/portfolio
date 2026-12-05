@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hybrid Enterprise Security Lab — I.R. Karantakis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0E12;
+    --panel: #10151C;
+    --panel-2: #141B24;
+    --line: #212B36;
+    --line-soft: #1A222C;
+    --text: #E7ECF1;
+    --muted: #8496A6;
+    --muted-2: #566575;
+    --cyan: #4FD8C4;
+    --cyan-dim: rgba(79,216,196,0.14);
+    --amber: #FF9642;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:48px 48px;background-position:-1px -1px;
+  }
+  a{color:var(--cyan);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--cyan-dim);color:var(--cyan);}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(10,14,18,0.85);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:760px;margin:0 auto;}
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
+    letter-spacing:0.02em;display:flex;align-items:center;gap:10px;color:var(--text);}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+    animation:blink 2.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .navlinks{display:flex;gap:20px;font-size:12.5px;}
+  .navlinks a{color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.03em;
+    text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;}
+  .navlinks a:hover{color:var(--cyan);border-color:var(--cyan);}
+
+  .hero{padding:56px 0 36px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);
+    letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);display:inline-block;}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,4.6vw,36px);
+    line-height:1.15;letter-spacing:-.01em;margin-bottom:16px;}
+  .lede{color:#C4CDD6;font-size:15px;max-width:60ch;margin-bottom:16px;}
+  .stack-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#AEB9C4;
+    border:1px solid var(--line);padding:3px 8px;border-radius:3px;background:var(--panel-2);}
+
+  article{padding-bottom:80px;}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;
+    margin:44px 0 14px;padding-top:26px;border-top:1px solid var(--line);}
+  article > h2:first-child{border-top:none;padding-top:0;margin-top:0;}
+  h3{font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:600;
+    color:var(--text);margin:24px 0 10px;}
+  p{color:#C4CDD6;font-size:14.5px;margin-bottom:14px;max-width:66ch;}
+  code{font-family:'IBM Plex Mono',monospace;font-size:0.88em;background:var(--panel-2);
+    border:1px solid var(--line);padding:1px 6px;border-radius:3px;color:var(--cyan);}
+
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:16px 18px;overflow-x:auto;margin:14px 0 20px;}
+  pre code{background:none;border:none;padding:0;color:#C9D3DC;font-size:12.5px;line-height:1.6;}
+
+  .result{display:flex;gap:10px;align-items:flex-start;background:var(--cyan-dim);
+    border:1px solid rgba(79,216,196,0.35);border-radius:6px;padding:12px 16px;margin:16px 0 24px;}
+  .result-mark{color:var(--cyan);font-family:'IBM Plex Mono',monospace;font-size:13px;flex-shrink:0;}
+  .result p{margin:0;color:#DCEFEC;font-size:13.5px;}
+
+  .shot{border:1px dashed var(--line);border-radius:6px;padding:36px 20px;text-align:center;
+    margin:18px 0 24px;background:var(--panel-2);}
+  .shot-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-2);
+    letter-spacing:.05em;text-transform:uppercase;}
+
+  .chain{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--cyan);
+    background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:14px 18px;margin:16px 0 24px;text-align:center;}
+
+  .demonstrates{list-style:none;}
+  .demonstrates li{position:relative;padding-left:20px;margin-bottom:9px;font-size:14px;color:#C4CDD6;}
+  .demonstrates li::before{content:'▸';position:absolute;left:0;color:var(--muted-2);font-size:12px;top:1px;}
+
+  .repo-box{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--panel);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  .repo-box span{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);}
+
+  footer{padding:32px 0 60px;text-align:center;border-top:1px solid var(--line);}
+  .footer-line{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted-2);letter-spacing:.06em;}
+
+  .diagram{display:block;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0 10px;}
+  .diagram img{display:block;width:100%;height:auto;}
+  .diagram-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-2);margin-bottom:8px;}
+  .layers{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;}
+  .layers th,.layers td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);}
+  .layers th{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase;}
+  .layers td:first-child{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--text);white-space:nowrap;width:30%;}
+  .layers td{color:#C4CDD6;}
+  .demonstrates li strong{color:var(--text);font-weight:600;}
+  .status{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--amber);border:1px solid rgba(255,150,66,0.4);background:rgba(255,150,66,0.10);padding:2px 7px;border-radius:3px;margin-right:6px;}
+  @media (max-width:600px){.layers td:first-child{white-space:normal;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>I.R. KARANTAKIS</div>
+    <nav class="navlinks">
+      <a href="../index.html">← PROJECTS</a>
+      <a href="../../index.html">CV</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Home Lab</div>
+    <h1>Hybrid Enterprise Security Lab</h1>
+    <p class="lede">A home lab built to look and behave like a small company's IT environment: on-prem Active Directory joined to Microsoft 365 (hybrid identity), a segmented network behind a firewall, and two parallel security monitoring stacks, Microsoft Defender XDR and Elastic SIEM.</p>
+    <p class="lede">I use it to practise what I do professionally and to build skills in security engineering: log ingestion, detection engineering and automation against security APIs.</p>
+    <div class="stack-row">
+      <span class="tag">Hyper-V</span>
+      <span class="tag">pfSense</span>
+      <span class="tag">Active Directory</span>
+      <span class="tag">Entra ID</span>
+      <span class="tag">Intune</span>
+      <span class="tag">Defender XDR</span>
+      <span class="tag">Elastic SIEM</span>
+      <span class="tag">Docker</span>
+    </div>
+  </div>
+
+  <article>
+
+    <h2>Topology</h2>
+    <a class="diagram" href="poclab-topology.svg" target="_blank" rel="noopener" style="text-decoration:none;">
+      <img src="poclab-topology.svg" alt="poclab topology: Microsoft cloud tenant, pfSense firewall, LABNET zone with DC-POC, DC-SYNC, elk01, FS01, WS01 and Kali, and APPNET zone with docker01">
+    </a>
+    <p class="diagram-note">Click the diagram to open it full size.</p>
+
+    <h2>Architecture at a glance</h2>
+    <table class="layers">
+      <thead><tr><th>Layer</th><th>What's deployed</th></tr></thead>
+      <tbody>
+        <tr><td>Virtualization</td><td>Hyper-V on a single Windows 11 Pro host</td></tr>
+        <tr><td>Network</td><td>pfSense firewall/gateway with two segmented zones: <code>LABNET</code> (identity, servers, endpoints, SIEM) and <code>APPNET</code> (containerized applications). Egress is default-deny with per-host allowlists; no inbound exposure.</td></tr>
+        <tr><td>Identity (on-prem)</td><td>Active Directory domain <code>poclab.local</code> with tiered administration (Tier 0/1/2 OUs, groups and logon-restriction GPOs), AD-integrated DNS, centralized DHCP (including DHCP relay for the app zone) and an Enterprise CA (AD CS)</td></tr>
+        <tr><td>Identity (cloud)</td><td>Microsoft Entra ID tenant synchronized from AD via Entra Connect on a dedicated Tier 0 member server; Conditional Access policies and a break-glass account</td></tr>
+        <tr><td>Endpoint &amp; devices</td><td>Windows 11 endpoint managed by Intune and onboarded to Microsoft Defender for Endpoint</td></tr>
+        <tr><td>Threat detection</td><td>Microsoft Defender for Identity sensor on the domain controller; Defender XDR for correlated incidents</td></tr>
+        <tr><td>SIEM</td><td>Elasticsearch, Kibana and Fleet, with Elastic Agents collecting Windows security logs</td></tr>
+        <tr><td>Applications</td><td>Ubuntu container host (Docker) in its own network segment</td></tr>
+        <tr><td>Adversary simulation</td><td>Kali Linux and Atomic Red Team for generating detectable activity</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Design principles</h2>
+    <ul class="demonstrates">
+      <li><strong>Build it the way a company would.</strong> Tiered admin model, dedicated sync server, internal PKI, centralized DNS/DHCP, and no shortcuts like running everything on the domain controller.</li>
+      <li><strong>Least privilege on the network.</strong> Every host only reaches what it needs. Applications live in a separate zone and cannot reach the identity tier.</li>
+      <li><strong>Verify, don't trust.</strong> Every change is validated (connectivity tests, logs, negative tests), not assumed from a success message.</li>
+      <li><strong>Detect what you build.</strong> Every component sends telemetry to Defender XDR, Elastic, or both, so attacks and misconfigurations are visible.</li>
+    </ul>
+
+    <h2>Skills demonstrated</h2>
+    <div class="stack-row">
+      <span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">Microsoft Entra ID</span><span class="tag">Entra Connect</span><span class="tag">Conditional Access</span><span class="tag">Intune</span><span class="tag">Defender for Endpoint</span><span class="tag">Defender for Identity</span><span class="tag">Defender XDR</span><span class="tag">AD CS / PKI</span><span class="tag">pfSense</span><span class="tag">Network segmentation</span><span class="tag">DNS / DHCP</span><span class="tag">Elastic Stack (SIEM)</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">PowerShell</span>
+    </div>
+
+    <h2>In progress / roadmap</h2>
+    <ul class="demonstrates">
+      <li><span class="status">IN PROGRESS</span><strong>Helpdesk application:</strong> a self-built Python/Flask ticketing app running in containers, with Entra ID single sign-on (OIDC), app roles mapped to synced AD groups, TLS from the internal CA and audit logs shipped to Elastic</li>
+      <li><span class="status">PLANNED</span><strong>Threat intel enrichment:</strong> containerized service that enriches file hashes from the SIEM with VirusTotal and feeds detections</li>
+      <li><span class="status">PLANNED</span><strong>Detection engineering:</strong> attack scenarios (AD and application-level) with matching detections in Elastic and Defender XDR</li>
+    </ul>
+
+  </article>
+
+</div>
+
+<footer>
+  <div class="footer-line">ioannis rafail karantakis · cybersecurity engineer</div>
+</footer>
+
+</body>
+</html>
